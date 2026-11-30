@@ -24,6 +24,9 @@ final class SupabaseBackend: Backend {
         do {
             try await client.auth.signIn(email: email.trimmed.lowercased(), password: password)
         } catch {
+            if String(describing: error).localizedCaseInsensitiveContains("not confirmed") {
+                throw BackendError("Confirm your email first: open the link we sent you, then sign in here.")
+            }
             throw BackendError("That email or password is incorrect.")
         }
         return try await nextStep()

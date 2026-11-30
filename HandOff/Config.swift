@@ -7,8 +7,8 @@ import Foundation
 ///   • Project URL      → supabaseURL
 ///   • anon public key  → supabaseAnonKey   (safe to ship in an app; the database rules protect the data)
 enum Config {
-    static let supabaseURL = ""
-    static let supabaseAnonKey = ""
+    static let supabaseURL = "https://ygmpnzdlsduabrstqbwy.supabase.co"
+    static let supabaseAnonKey = "sb_publishable_DOIDn6epvVLcI58LKgPz-g_btOq3LUM"
 
     @MainActor
     static func makeBackend() -> Backend {

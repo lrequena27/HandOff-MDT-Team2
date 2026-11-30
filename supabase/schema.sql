@@ -125,6 +125,19 @@ create table public.materials (
   created_at    timestamptz not null default now()
 );
 
+-- ───────────────────────── API access ─────────────────────────
+-- Signed-in users may reach these tables through the API; the row-level rules
+-- below decide which rows. Anonymous (signed-out) visitors get nothing.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on
+  public.profiles, public.handoffs, public.lessons,
+  public.lesson_notes, public.reports, public.materials
+  to authenticated;
+revoke all on
+  public.profiles, public.handoffs, public.lessons,
+  public.lesson_notes, public.reports, public.materials
+  from anon;
+
 -- ───────────────────────── New-user trigger ─────────────────────────
 -- Creates a profile when someone signs up. Name and role come from sign-up metadata.
 create function public.handle_new_user() returns trigger
