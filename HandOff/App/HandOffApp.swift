@@ -11,6 +11,7 @@ struct HandOffApp: App {
                 .environment(model)
                 .tint(.apple)
                 .fontDesign(.rounded)
+                .preferredColorScheme(.light)   // the cream design is light-only
                 .onChange(of: scenePhase) { _, phase in model.scenePhaseChanged(phase) }
         }
     }
