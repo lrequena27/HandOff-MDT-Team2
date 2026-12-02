@@ -24,10 +24,8 @@ supabase/schema.sql       ← run once in Supabase to create the database
 1. Install **Xcode 16 or newer** from the Mac App Store.
 2. Double-click `HandOff.xcodeproj`. Xcode downloads the Supabase package automatically (first time takes a minute).
 3. Pick an iPhone simulator at the top and press **▶ Run**.
-4. Tap one of the demo accounts on the sign-in screen:
-   - **Substitute**: alex.johnson@school.edu / Handoff2025
-   - **Teacher**: victoria.chen@school.edu / Classroom2025
-5. For the two-step code, use **123456**, or scan the QR code with a real authenticator app and use its code (both work in demo mode).
+4. Create your own account
+5. Scan the QR code with a real authenticator app and use its code.
 
 Demo data lives in memory and resets when you quit the app.
 
